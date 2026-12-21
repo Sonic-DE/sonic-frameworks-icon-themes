@@ -25,6 +25,7 @@
 #include <QXmlStreamWriter>
 
 // kdeui
+#include "config.h"
 #include "debug.h"
 #include "kiconcolors.h"
 #include "kiconeffect.h"
@@ -51,6 +52,10 @@
 #include <QtGui/private/qiconloader_p.h>
 
 #include <qplatformdefs.h> //for readlink
+
+#if USE_BreezeIcons
+#include <BreezeIcons>
+#endif
 
 namespace
 {
@@ -438,6 +443,11 @@ void KIconLoaderPrivate::initIconThemes()
     }
     // qCDebug(KICONTHEMES);
     mIconThemeInited = true;
+
+#if USE_BreezeIcons
+    // The platform theme creates the loader before the startup function has set the fallback.
+    BreezeIcons::initIcons();
+#endif
 
     // Add the default theme and its base themes to the theme tree
     KIconTheme *def = new KIconTheme(KIconTheme::current(), m_appname);

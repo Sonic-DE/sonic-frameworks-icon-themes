@@ -2,6 +2,11 @@
 
 Sonic Frameworks Icon Themes loads the icons you see across SonicDE and lets apps follow the icon theme you pick.
 
+## Unreleased
+
+- Icons that your chosen icon theme doesn't have now come from Silver, instead of showing a
+  blank page symbol, for example in the Emoji Selector's sidebar.
+
 ## 6.31.0.1 (2026-10-22)
 
 - Silver, SonicDE's own icon theme, is now the default.
